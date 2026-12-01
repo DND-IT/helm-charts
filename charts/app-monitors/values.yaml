@@ -26,9 +26,15 @@ scope:
 renotifyInterval: 0
 
 # Each monitor takes these optional keys:
-#   warning   threshold next to `critical`
-#   priority  1 (P1) to 5 (P5)
-#   severity  rendered as the `severity:` tag, e.g. `warning`; notification rules can route on it
+#   warning            threshold next to `critical`
+#   criticalRecovery   value at which the alert state recovers
+#   warningRecovery    value at which the warning state recovers
+#   priority           1 (P1) to 5 (P5)
+#   severity           rendered as the `severity:` tag, e.g. `warning`; notification rules can route on it
+#   onMissingData      `default`, `show_no_data`, `show_and_notify_no_data` or `resolve`
+#   requireFullWindow  true to evaluate only once the whole window has data
+#   newGroupDelay      seconds before a new group (a new deployment, HPA, ...) is evaluated
+# None is rendered when unset. The last three reproduce the evaluation of a monitor this one replaces.
 monitors:
   # Restarts across all containers of a deployment within the window.
   podRestarts:

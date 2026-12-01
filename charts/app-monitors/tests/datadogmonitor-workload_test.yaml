@@ -219,3 +219,40 @@ tests:
           path: spec.options.thresholds.warning
       - notExists:
           path: spec.priority
+
+  - it: renders no evaluation option or recovery threshold by default
+    documentIndex: 0
+    asserts:
+      - notExists:
+          path: spec.options.onMissingData
+      - notExists:
+          path: spec.options.requireFullWindow
+      - notExists:
+          path: spec.options.newGroupDelay
+      - notExists:
+          path: spec.options.thresholds.criticalRecovery
+      - notExists:
+          path: spec.options.thresholds.warningRecovery
+
+  - it: renders the evaluation options when set
+    documentIndex: 1
+    asserts:
+      - equal:
+          path: spec.options.onMissingData
+          value: resolve
+      - equal:
+          path: spec.options.requireFullWindow
+          value: false
+      - equal:
+          path: spec.options.newGroupDelay
+          value: 60
+
+  - it: renders the recovery thresholds when set
+    documentIndex: 1
+    asserts:
+      - equal:
+          path: spec.options.thresholds.criticalRecovery
+          value: "1"
+      - equal:
+          path: spec.options.thresholds.warningRecovery
+          value: "0"

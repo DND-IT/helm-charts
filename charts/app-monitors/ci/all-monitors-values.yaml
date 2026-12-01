@@ -14,6 +14,11 @@ monitors:
     warning: 1
     priority: 2
     severity: warning
+    criticalRecovery: 1
+    warningRecovery: 0
+    onMissingData: resolve
+    requireFullWindow: false
+    newGroupDelay: 60
   crashLoopBackOff:
     enabled: true
   imagePullBackOff:
