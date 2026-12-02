@@ -80,6 +80,26 @@ entries:
     version: 0.1.0
   app-monitors:
   - apiVersion: v2
+    created: "2026-12-02T08:35:43.549917945Z"
+    description: Shared Datadog monitors for an application, rendered as DatadogMonitor
+      resources
+    digest: af4de490b7a98a033a6236a397e359ca18bdb7b38c70da5bbfe0a39f93eb90b5
+    home: https://github.com/DND-IT/helm-charts
+    keywords:
+    - datadog
+    - monitoring
+    - alerting
+    maintainers:
+    - email: dai@tamedia.ch
+      name: DAI
+    name: app-monitors
+    sources:
+    - https://github.com/DND-IT/helm-charts
+    type: application
+    urls:
+    - https://github.com/DND-IT/helm-charts/releases/download/app-monitors-0.3.0/app-monitors-0.3.0.tgz
+    version: 0.3.0
+  - apiVersion: v2
     created: "2026-11-26T09:57:18.305740804Z"
     description: Shared Datadog monitors for an application, rendered as DatadogMonitor
       resources
@@ -3692,4 +3712,4 @@ entries:
     urls:
     - https://github.com/DND-IT/helm-charts/releases/download/worker-1.0.0/worker-1.0.0.tgz
     version: 1.0.0
-generated: "2026-11-26T09:57:18.305946767Z"
+generated: "2026-12-02T08:35:43.550259161Z"
