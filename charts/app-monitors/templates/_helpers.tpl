@@ -85,7 +85,22 @@ spec:
       {{- if hasKey .monitor "warning" }}
       warning: {{ .monitor.warning | toString | quote }}
       {{- end }}
+      {{- if hasKey .monitor "criticalRecovery" }}
+      criticalRecovery: {{ .monitor.criticalRecovery | toString | quote }}
+      {{- end }}
+      {{- if hasKey .monitor "warningRecovery" }}
+      warningRecovery: {{ .monitor.warningRecovery | toString | quote }}
+      {{- end }}
     notifyNoData: false
+    {{- if hasKey .monitor "onMissingData" }}
+    onMissingData: {{ .monitor.onMissingData }}
+    {{- end }}
+    {{- if hasKey .monitor "requireFullWindow" }}
+    requireFullWindow: {{ .monitor.requireFullWindow }}
+    {{- end }}
+    {{- if hasKey .monitor "newGroupDelay" }}
+    newGroupDelay: {{ .monitor.newGroupDelay }}
+    {{- end }}
     renotifyInterval: {{ $v.renotifyInterval }}
     includeTags: true
 {{- end -}}

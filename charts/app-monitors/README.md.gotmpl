@@ -52,7 +52,7 @@ Add the chart as a dependency of the application's umbrella chart, off by defaul
 dependencies:
   - name: app-monitors
     repository: https://dnd-it.github.io/helm-charts
-    version: 0.2.0
+    version: 0.3.0
     condition: app-monitors.enabled
 ```
 
@@ -83,7 +83,10 @@ app-monitors:
       warning: 60
 ```
 
-Monitors have only a `critical` threshold by default. Add `warning` to get one.
+Monitors have only a `critical` threshold by default. Add `warning` to get one, and
+`criticalRecovery` or `warningRecovery` to make a state recover at another value than it
+triggers at. `onMissingData`, `requireFullWindow` and `newGroupDelay` set how the monitor is
+evaluated; use them to reproduce a monitor this one replaces. None is rendered when unset.
 Monitors have no priority by default. Add `priority` (1 to 5, shown as P1 to P5)
 to set one. Add `severity` to a monitor to tag it `severity:<severity>`.
 

@@ -34,7 +34,7 @@ Add the chart as a dependency of the application's umbrella chart:
 dependencies:
   - name: app-monitors
     repository: https://dnd-it.github.io/helm-charts
-    version: 0.2.0
+    version: 0.3.0
     condition: app-monitors.enabled
 ```
 
@@ -60,7 +60,7 @@ app-monitors:
       warning: 60
 ```
 
-`warning`, `severity` and `priority` are optional per monitor and not rendered when unset.
+`warning`, `criticalRecovery`, `warningRecovery`, `severity`, `priority`, `onMissingData`, `requireFullWindow` and `newGroupDelay` are optional per monitor and not rendered when unset.
 
 ## Tags
 
