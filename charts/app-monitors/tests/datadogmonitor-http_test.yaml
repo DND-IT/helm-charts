@@ -1,0 +1,50 @@
+suite: http check monitors
+templates:
+  - datadogmonitor-http.yaml
+values:
+  - ../ci/all-monitors-values.yaml
+tests:
+  - it: renders the URL unreachable monitor
+    asserts:
+      - hasDocuments:
+          count: 1
+
+  - it: scopes on env and every HTTP check instance
+    set:
+      scope.httpCheckInstances:
+        - "frontend:_a"
+        - "frontend:_b"
+    asserts:
+      - equal:
+          path: spec.query
+          value: "max(last_1m):avg:network.http.can_connect{env:prod-example AND (instance:frontend:_a OR instance:frontend:_b)} by {instance,url,env} < 0.35"
+
+  - it: prefixes the title with env
+    asserts:
+      - equal:
+          path: spec.name
+          value: "[prod-example] example-app - URL unreachable - {{instance.name}}"
+
+  - it: uses the chart team by default
+    asserts:
+      - contains:
+          path: spec.tags
+          content: "team:example-team"
+
+  - it: uses the monitor team when set
+    set:
+      monitors.urlUnreachable.team: other-team
+    asserts:
+      - contains:
+          path: spec.tags
+          content: "team:other-team"
+      - notContains:
+          path: spec.tags
+          content: "team:example-team"
+
+  - it: fails without HTTP check instances
+    set:
+      scope.httpCheckInstances: []
+    asserts:
+      - failedTemplate:
+          errorMessage: "app-monitors: .Values.scope.httpCheckInstances is required by the URL unreachable monitor"

@@ -17,7 +17,6 @@ app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- end -}}
 
 {{- define "app-monitors.tags" -}}
-- "team:{{ .Values.team }}"
 - "env:{{ .Values.env }}"
 - "service:{{ .Values.app }}"
 - "repository:{{ .Values.repository }}"
@@ -36,6 +35,13 @@ kube_namespace:{{ required "app-monitors: .Values.scope.kubeNamespace is require
 {{- fail "app-monitors: .Values.scope.sqsQueues is required by the SQS monitors" -}}
 {{- end -}}
 env:{{ .Values.env }} AND ({{ range $i, $q := .Values.scope.sqsQueues }}{{ if $i }} OR {{ end }}queuename:{{ $q }}{{ end }})
+{{- end -}}
+
+{{- define "app-monitors.httpCheckScope" -}}
+{{- if not .Values.scope.httpCheckInstances -}}
+{{- fail "app-monitors: .Values.scope.httpCheckInstances is required by the URL unreachable monitor" -}}
+{{- end -}}
+env:{{ .Values.env }} AND ({{ range $i, $n := .Values.scope.httpCheckInstances }}{{ if $i }} OR {{ end }}instance:{{ $n }}{{ end }})
 {{- end -}}
 
 {{- define "app-monitors.apmScope" -}}
@@ -75,6 +81,7 @@ spec:
   priority: {{ . }}
   {{- end }}
   tags:
+    - "team:{{ .monitor.team | default $v.team }}"
     {{- include "app-monitors.tags" .root | nindent 4 }}
     {{- with .monitor.severity }}
     - "severity:{{ . }}"

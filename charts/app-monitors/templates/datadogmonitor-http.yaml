@@ -1,0 +1,14 @@
+{{- with .Values.monitors.urlUnreachable }}
+{{- if .enabled }}
+{{- $scope := include "app-monitors.httpCheckScope" $ }}
+{{ include "app-monitors.monitor" (dict
+  "root" $
+  "monitor" .
+  "signal" "url-unreachable"
+  "title" "URL unreachable - {{instance.name}}"
+  "query" (printf "max(%s):avg:network.http.can_connect{%s} by {instance,url,env} < %v" .window $scope .critical)
+  "critical" .critical
+  "message" (printf "{{url.name}} is unreachable: the agent's HTTP check connected in less than %v of its attempts for the whole %s window. The cause can be DNS, CloudFront, the WAF or the origin." .critical .window)
+) }}
+{{- end }}
+{{- end }}
