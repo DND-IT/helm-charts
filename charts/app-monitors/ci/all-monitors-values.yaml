@@ -8,6 +8,8 @@ scope:
   kubeNamespace: example-namespace
   sqsQueues:
     - example-queue
+  httpCheckInstances:
+    - "frontend:_example"
 monitors:
   oomKilled:
     critical: 2
@@ -40,4 +42,6 @@ monitors:
   sqsOldestMessageAge:
     enabled: true
   sqsBacklog:
+    enabled: true
+  urlUnreachable:
     enabled: true

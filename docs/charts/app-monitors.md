@@ -22,6 +22,7 @@ The chart fixes the query of each monitor. An application turns monitors on and 
 | `http50xErrors` | off | `env` + `scope.apmServices`, or `app` |
 | `sqsOldestMessageAge` | off | `env` + `scope.sqsQueues` |
 | `sqsBacklog` | off | `env` + `scope.sqsQueues` |
+| `urlUnreachable` | off | `env` + `scope.httpCheckInstances` |
 
 Each resource is named `<app>-<env>-<monitor>`.
 
@@ -34,7 +35,7 @@ Add the chart as a dependency of the application's umbrella chart:
 dependencies:
   - name: app-monitors
     repository: https://dnd-it.github.io/helm-charts
-    version: 0.3.0
+    version: 0.4.0
     condition: app-monitors.enabled
 ```
 
@@ -60,13 +61,13 @@ app-monitors:
       warning: 60
 ```
 
-`warning`, `criticalRecovery`, `warningRecovery`, `severity`, `priority`, `onMissingData`, `requireFullWindow` and `newGroupDelay` are optional per monitor and not rendered when unset.
+`team`, `warning`, `criticalRecovery`, `warningRecovery`, `severity`, `priority`, `onMissingData`, `requireFullWindow` and `newGroupDelay` are optional per monitor and not rendered when unset.
 
 ## Tags
 
 Messages have no `@` handles. Datadog notification rules route alerts on the tags. Every monitor gets:
 
-- `team:<team>`
+- `team:<team>`, or the monitor's own `team` when it sets one
 - `env:<env>`
 - `service:<app>`
 - `repository:<repository>`

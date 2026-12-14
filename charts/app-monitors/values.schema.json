@@ -206,6 +206,20 @@
                             "type": "string"
                         }
                     }
+                },
+                "urlUnreachable": {
+                    "type": "object",
+                    "properties": {
+                        "critical": {
+                            "type": "number"
+                        },
+                        "enabled": {
+                            "type": "boolean"
+                        },
+                        "window": {
+                            "type": "string"
+                        }
+                    }
                 }
             }
         },
@@ -219,6 +233,9 @@
             "type": "object",
             "properties": {
                 "apmServices": {
+                    "type": "array"
+                },
+                "httpCheckInstances": {
                     "type": "array"
                 },
                 "kubeNamespace": {

@@ -21,6 +21,8 @@ scope:
   sqsQueues: []
   # -- APM service names the HTTP 50x errors monitor filters on. Defaults to `app` when empty.
   apmServices: []
+  # -- Datadog `instance` tags of the agent's HTTP checks the URL unreachable monitor filters on, e.g. `frontend:_24heures`. Required when it is enabled.
+  httpCheckInstances: []
 
 # -- Minutes between re-notifications while a monitor stays in alert. 0 disables re-notification.
 renotifyInterval: 0
@@ -34,6 +36,7 @@ renotifyInterval: 0
 #   onMissingData      `default`, `show_no_data`, `show_and_notify_no_data` or `resolve`
 #   requireFullWindow  true to evaluate only once the whole window has data
 #   newGroupDelay      seconds before a new group (a new deployment, HPA, ...) is evaluated
+#   team               rendered as the `team:` tag of this monitor only, instead of `team`
 # None is rendered when unset. The last three reproduce the evaluation of a monitor this one replaces.
 monitors:
   # Restarts across all containers of a deployment within the window.
@@ -132,3 +135,10 @@ monitors:
     enabled: false
     window: last_15m
     critical: 50
+
+  # HTTP check connection success of each URL in scope.httpCheckInstances, below the threshold for the whole window.
+  urlUnreachable:
+    # -- Enable the URL unreachable monitor
+    enabled: false
+    window: last_1m
+    critical: 0.35
