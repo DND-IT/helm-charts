@@ -35,5 +35,5 @@ Create chart name and version as used by the chart label.
 Convert name/string to Kubernetes name (DNS Subdomain Name) by replacing some chars with "-"
 */}}
 {{- define "sanitizeName" -}}
-{{- . | lower | replace "/" "-" | replace "_" "-" | trunc 63 | trimSuffix "-" -}}
+{{- . | lower | replace "/" "-" | replace "_" "-" | trunc 253 | trimSuffix "-" -}}
 {{- end -}}
