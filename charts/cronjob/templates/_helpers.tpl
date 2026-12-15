@@ -28,5 +28,5 @@ If release name contains chart name it will be used as a full name.
 Convert name/string to Kubernetes name (DNS Subdomain Name) by replacing some chars with "-"
 */}}
 {{- define "sanitizeName" -}}
-{{- . | lower | replace "/" "-" | replace "_" "-" | trunc 63 | trimSuffix "-" -}}
+{{- . | lower | replace "/" "-" | replace "_" "-" | trunc 253 | trimSuffix "-" -}}
 {{- end -}}
